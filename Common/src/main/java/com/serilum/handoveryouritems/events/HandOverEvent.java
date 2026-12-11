@@ -1,7 +1,7 @@
 package com.serilum.handoveryouritems.events;
 
-import com.natamus.collective.functions.ItemFunctions;
-import com.natamus.collective.functions.MessageFunctions;
+import com.serilum.collective.functions.ItemFunctions;
+import com.serilum.collective.functions.MessageFunctions;
 import com.serilum.handoveryouritems.config.ConfigHandler;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;

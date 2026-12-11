@@ -1,6 +1,6 @@
 package com.serilum.handoveryouritems.config;
 
-import com.natamus.collective.config.DuskConfig;
+import com.serilum.collective.config.DuskConfig;
 import com.serilum.handoveryouritems.util.Reference;
 
 import java.util.Arrays;

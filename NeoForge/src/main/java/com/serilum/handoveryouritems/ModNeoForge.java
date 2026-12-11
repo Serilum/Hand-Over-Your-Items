@@ -1,7 +1,7 @@
 package com.serilum.handoveryouritems;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.handoveryouritems.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.handoveryouritems.neoforge.events.NeoForgeHandOverEvent;
 import com.serilum.handoveryouritems.util.Reference;

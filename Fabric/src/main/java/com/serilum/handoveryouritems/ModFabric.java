@@ -1,7 +1,7 @@
 package com.serilum.handoveryouritems;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.handoveryouritems.events.HandOverEvent;
 import com.serilum.handoveryouritems.util.Reference;
 import net.fabricmc.api.ModInitializer;
