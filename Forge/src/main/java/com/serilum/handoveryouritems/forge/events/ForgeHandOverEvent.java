@@ -14,9 +14,12 @@ public class ForgeHandOverEvent {
 
 	@SubscribeEvent
 	public static boolean onPlayerClick(PlayerInteractEvent.EntityInteractSpecific e) {
-		if (HandOverEvent.onPlayerClick(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null).equals(InteractionResult.FAIL)) {
-			return true;
+		InteractionResult result = HandOverEvent.onPlayerClick(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null);
+		if (result.equals(InteractionResult.PASS)) {
+			return false;
 		}
-		return false;
+
+		e.setCancellationResult(result);
+		return true;
 	}
 }
