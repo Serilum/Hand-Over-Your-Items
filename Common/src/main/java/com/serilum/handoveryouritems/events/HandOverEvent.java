@@ -22,37 +22,39 @@ public class HandOverEvent {
 			return InteractionResult.PASS;
 		}
 		
-		ItemStack stacktogive = player.getItemInHand(hand);
-		if (stacktogive.isEmpty()) {
+		ItemStack stackToGive = player.getItemInHand(hand);
+		if (stackToGive.isEmpty()) {
 			return InteractionResult.PASS;
 		}
-		
+
 		if (ConfigHandler.mustCrouchToGiveItem) {
 			if (!player.isCrouching()) {
 				return InteractionResult.PASS;
 			}
 		}
-		
-		int stacksize = stacktogive.getCount();
-		String itemstring = ItemFunctions.itemToReadableString(stacktogive.getItem());
-		
-		Player playertarget = (Player)target;
-		ItemFunctions.giveOrDropItemStack(playertarget, stacktogive.copy());
-		stacktogive.setCount(0);
 
-		if (!level.isClientSide()) {
-			if (ConfigHandler.sendItemReceivedMessage) {
-				MessageFunctions.sendTranslatableMessage(playertarget, "collective.handoveryouritems.message.givenby", ChatFormatting.DARK_GREEN, stacksize, itemstring, player.getName().getString());
-			}
-
-			if (ConfigHandler.sendItemGivenMessage) {
-				MessageFunctions.sendTranslatableMessage(player, "collective.handoveryouritems.message.given", ChatFormatting.BLUE, stacksize, itemstring, target.getName().getString());
-			}
+		if (level.isClientSide()) {
+			return InteractionResult.SUCCESS;
 		}
-		
+
+		int stackSize = stackToGive.getCount();
+		String itemString = ItemFunctions.itemToReadableString(stackToGive.getItem());
+
+		Player targetPlayer = (Player)target;
+		ItemFunctions.giveOrDropItemStack(targetPlayer, stackToGive.copy());
+		stackToGive.setCount(0);
+
+		if (ConfigHandler.sendItemReceivedMessage) {
+			MessageFunctions.sendTranslatableMessage(targetPlayer, "collective.handoveryouritems.message.givenby", ChatFormatting.DARK_GREEN, stackSize, itemString, player.getName().getString());
+		}
+
+		if (ConfigHandler.sendItemGivenMessage) {
+			MessageFunctions.sendTranslatableMessage(player, "collective.handoveryouritems.message.given", ChatFormatting.BLUE, stackSize, itemString, target.getName().getString());
+		}
+
 		player.getInventory().setChanged();
-		playertarget.getInventory().setChanged();
-		
+		targetPlayer.getInventory().setChanged();
+
 		return InteractionResult.FAIL;
 	}
 }

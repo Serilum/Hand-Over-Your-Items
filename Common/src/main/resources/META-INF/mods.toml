@@ -6,7 +6,7 @@ logoFile="icon.png"
 
 [[mods]]
 modId="handoveryouritems"
-version="4.0"
+version="4.1"
 displayName="Hand Over Your Items"
 displayURL="https://serilum.com/mod/hand-over-your-items"
 authors="Serilum"
@@ -22,7 +22,7 @@ If you would like to contribute too, check out https://serilum.com/donate Apprec
 [[dependencies.handoveryouritems]]
     modId="collective"
     mandatory=true
-    versionRange="[9.2,)"
+    versionRange="[9.5,)"
     ordering="NONE"
     side="BOTH"
 
