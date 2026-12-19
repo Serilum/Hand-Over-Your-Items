@@ -9,8 +9,10 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 public class ForgeHandOverEvent {
 	@SubscribeEvent
 	public static void onPlayerClick(PlayerInteractEvent.EntityInteract e) {
-		if (HandOverEvent.onPlayerClick(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null).equals(InteractionResult.FAIL)) {
+		InteractionResult result = HandOverEvent.onPlayerClick(e.getEntity(), e.getLevel(), e.getHand(), e.getTarget(), null);
+		if (!result.equals(InteractionResult.PASS)) {
 			e.setCanceled(true);
+			e.setCancellationResult(result);
 			e.setResult(Result.DENY);
 		}
 	}
